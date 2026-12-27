@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DA-APF 退火与回火 · 原文 Fig 8(b) 环境一</title>
+<style>
+:root{--ink:#1B2733;--muted:#6B7684;--line:#E2E6EC;--bg:#F4F7FB;--blue:#1F4E79;--blue2:#2E75B6;--orange:#E67E22;--red:#C0392B;--green:#2E8B57}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1460px;margin:0 auto;padding:22px 30px 34px}
+.kicker{font-size:12.5px;letter-spacing:.5px;color:#8A96A3}
+h1{font-size:29px;margin:8px 0 8px;line-height:1.25;letter-spacing:-.2px}
+.sub{font-size:14.5px;line-height:1.75;color:#44505C;max-width:1180px;margin:0}
+.sub b{color:var(--blue)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:7px 15px 6px;min-width:168px}
+.kpi .k{font-size:11.5px;color:#8A96A3}
+.kpi .v{font-size:19px;font-weight:700;color:var(--blue);line-height:1.35}
+.kpi .v small{font-size:12px;font-weight:400;color:#6B7684;margin-left:4px}
+.kpi.o .v{color:#C9721B}
+.kpi.g .v{color:#2E8B57}
+.stage{display:grid;grid-template-columns:minmax(340px,1fr) minmax(380px,1.1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:1020px){.stage{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px 14px;box-shadow:0 1px 2px rgba(31,78,121,.05)}
+.card h2{font-size:14px;margin:0 0 6px;color:var(--blue);font-weight:600}
+.card h2 span{color:#8A96A3;font-weight:400;font-size:12px;margin-left:6px}
+.rightcol{display:flex;flex-direction:column;gap:16px}
+canvas{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#5A6673;margin:6px 0 8px}
+.legend span{display:flex;align-items:center;gap:3px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid #EEF1F5;padding-top:8px}
+.ro span{font-size:11.5px;color:#8A96A3;display:block}
+.ro b{font-size:19px;color:var(--blue);font-weight:700}
+.ro.o b{color:#C9721B}
+.ctrl{display:flex;align-items:center;gap:8px;margin-top:10px}
+.btn{border:1px solid #D8DEE7;background:#fff;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;color:#31404F;font-family:inherit}
+.btn:hover{background:#F2F6FA}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn.on{background:#E8F0F8;border-color:#9DBEDB;color:var(--blue)}
+#slider{flex:1;accent-color:var(--blue)}
+.speed{display:flex;gap:4px;align-items:center;font-size:12px;color:#8A96A3}
+.stagebar{margin-top:6px;font-size:13px;color:#44505C;min-height:22px}
+.stagebar b{color:#C9721B}
+.labrow{display:flex;align-items:center;gap:8px;font-size:13px;color:#44505C;flex-wrap:wrap;margin-bottom:4px}
+.labrow b{font-size:17px;color:var(--blue);min-width:52px}
+.labrow input[type=range]{flex:1;min-width:120px;accent-color:var(--blue)}
+.seg{display:flex;gap:4px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.facts div{background:#F7F9FC;border-radius:8px;padding:5px 8px}
+.facts span{display:block;font-size:11px;color:#8A96A3}
+.facts b{font-size:15px;color:var(--blue)}
+.tab2{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{font-size:11.5px;border:1px solid #E2E6EC;border-radius:999px;padding:2px 9px;color:#6B7684;background:#FAFBFD}
+.chip.on{background:#E8F0F8;border-color:#9DBEDB;color:var(--blue);font-weight:600}
+.chip.bad{color:#A03A2B}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+@media (max-width:1100px){.notes{grid-template-columns:repeat(2,1fr)}}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid #2E75B6;border-radius:10px;padding:12px 15px}
+.note.warm{border-left-color:#E67E22}
+.note.green{border-left-color:#2E8B57}
+.note.purple{border-left-color:#6C5CA6}
+.note h3{margin:0 0 6px;font-size:14px;color:#243240}
+.note p{margin:0;font-size:12.8px;line-height:1.72;color:#4A5561}
+.note p b{color:#1F4E79}
+.note.warm p b{color:#B4610F}
+.foot{margin-top:16px;font-size:12px;color:#8A96A3;line-height:1.7}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">WU ET AL. · ISA TRANSACTIONS 138 (2023) 74–87 · 论文复现</div>
+  <h1>DA-APF：退火比例 α、最高点 T₀ —— 原文 Fig 8(b)（环境一）</h1>
+  <p class="sub">地图、轨迹、起终点都取自<b>原文 Fig 8(b)</b>（环境一：月牙形障碍，S=(50,50)、T=(450,450)）。轨迹由原图数字化（321 个点 → 按 2 dm 重采样为 <b>502 步</b>）。
+  温度按原文参数 T₀ = 10000、α = 0.98 退火；<b>第 199 步机器人进到 C 形里被顶住 → 回火 23 步（T ← T/α），出了 C 形再接着退火</b>。右上温度曲线是<b>对数坐标</b>——斜率不变就意味着“每步乘以同一个数”，这个数就是退火比例 <b>α = 0.98</b>；② 最左端那个顶点就是<b>最高点 T₀ = 10000</b>。<br>
+  <span style="color:#8A96A3;font-size:12.5px">注：原文 Fig 8(b) 只给了路径点，没有温度/回火数据；这里的温度曲线是按原文参数与算法 D 的 tempering 规则（被局部极小顶住时 T ← T/α）在数字化轨迹上重建的。</span></p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">退火比例 α</div><div class="v">0.98 <small>每步 ×0.98（−2%）</small></div></div>
+    <div class="kpi"><div class="k">最高点 T₀</div><div class="v">10 000 <small>第 0 步 · 全程最高</small></div></div>
+    <div class="kpi g"><div class="k">影响半径 ρ₀√T</div><div class="v">5000 → 50 <small>dm（场地 10 倍 → 0.1 倍）</small></div></div>
+    <div class="kpi o"><div class="k">回火</div><div class="v">1 次 <small>步 199–221 · T ×1.59</small></div></div>
+    <div class="kpi"><div class="k">原文 Fig 8(b) 轨迹</div><div class="v">1001 <small>dm · 502 步（2 dm/步）</small></div></div>
+  </div>
+
+  <div class="stage">
+    <div class="card mapwrap">
+      <h2>① 地形与轨迹 <span>原文 Fig 8(b) · 环境一 · 500 × 500 dm</span></h2>
+      <canvas id="map"></canvas>
+      <div class="legend">
+        <span><i style="background:#C0392B"></i>起点 (50,50)</span>
+        <span><i style="background:#2E8B57"></i>目标 (450,450)</span>
+        <span><i style="background:#1F4E79"></i>已走轨迹</span>
+        <span><i style="background:#E67E22"></i>回火段（在 C 形里）</span>
+        <span><i style="background:rgba(46,117,182,.18);border:1px solid #2E75B6"></i>影响圈（半径 = ρ₀√T）</span>
+      </div>
+      <div class="readout">
+        <div class="ro"><span>迭代步</span><b id="vStep">0</b></div>
+        <div class="ro"><span>温度 T</span><b id="vT">10 000</b></div>
+        <div class="ro o"><span>影响半径 ρ₀√T</span><b id="vR">5000 dm</b></div>
+        <div class="ro"><span>剩余距离</span><b id="vD">566 dm</b></div>
+      </div>
+      <div class="ctrl">
+        <button class="btn primary" id="play">播放</button>
+        <button class="btn" id="reset">重播</button>
+        <input id="slider" type="range" min="0" max="100" value="0" step="1">
+        <div class="speed">
+          <span>速度</span>
+          <button class="btn sm" data-sp="0.5">0.5×</button>
+          <button class="btn sm" data-sp="1">1×</button>
+          <button class="btn sm" data-sp="2">2×</button>
+        </div>
+      </div>
+      <div class="stagebar" id="stage"></div>
+    </div>
+
+    <div class="rightcol">
+      <div class="card">
+        <h2>② 温度曲线：最高点在左端，α 让它在对数坐标上变成一条直线 <span>log 纵轴</span></h2>
+        <canvas id="temp"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>③ 退火比例 α 实验室 <span>拖一拖 α，看“多久减半、多久降到 1”</span></h2>
+        <div class="labrow">
+          <span>α =</span><b id="alVal">0.98</b>
+          <input id="alAlpha" type="range" min="0.90" max="0.995" step="0.005" value="0.98">
+          <span class="seg">
+            <button class="btn sm on" data-t0="10000">T₀=10000</button>
+            <button class="btn sm" data-t0="5000">T₀=5000</button>
+          </span>
+        </div>
+        <canvas id="alphaCv"></canvas>
+        <div class="facts">
+          <div><span>每步乘</span><b id="alStep">×0.98</b></div>
+          <div><span>温度减半</span><b id="alHalf">34.3 步</b></div>
+          <div><span>降到 T=1</span><b id="alOne">456 步</b></div>
+          <div><span>半径减半</span><b id="alRad">68.6 步</b></div>
+        </div>
+        <div class="tab2" id="tab2"></div>
+      </div>
+
+      <div class="card">
+        <h2>④ 回火这一下放大了多少 <span>第 199–221 步（在 C 形里）· T ← T/α</span></h2>
+        <canvas id="rebCv"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3>退火做了什么</h3>
+      <p>温度 T 每步 ×0.98。步 0–198 纯退火：T 10000 → 183，影响半径 <b>ρ₀√T 从 5000 dm（场地的 10 倍，全图都算障碍）缩到 677 dm</b>；出了 C 形（步 222）继续退火，到目标时 T≈1、半径 50 dm。<br>
+      半径越来越小，机器人才被允许贴近月牙、贴着它转出去（步 157–247 那个“绕圈”）。</p>
+    </div>
+    <div class="note warm">
+      <h3>回火做了什么（步 199–221，在 C 形里）</h3>
+      <p>步 199 机器人进到 C 形里（离月牙最近约 55 dm），被斥力顶住 → 按原文算法 D <b>回火：T ← T/α</b>（每步 +2%），23 步 ⇒ T <b>183 → 291</b>（×1.59），影响半径 <b>677 → 854 dm</b>（×1.26）。<br>
+      出了 C 形（步 222）不再回火，立刻恢复退火。<br>
+      23 步回火正好把 23 步退火退回去（0.98²³ × (1/0.98)²³ = 1）⇒ 相当于<b>把温度倒带 23 步</b>。</p>
+    </div>
+    <div class="note green">
+      <h3>α 与最高点怎么读</h3>
+      <p><b>最高点</b> = 第 0 步的 T₀ = 10 000（曲线最左端那个顶点）；回火峰值 291 也没回到它。<br>
+      <b>α = 0.98</b> 的直观含义：每步 ×0.98（−2%），<b>34 步减半</b>，69 步半径减半，456 步降到 1。<br>
+      对数坐标下退火段是直线 ⇒ 斜率不变 ⇒ 每步乘同一个比例 α。</p>
+    </div>
+    <div class="note purple">
+      <h3>回火这一下放大了多少</h3>
+      <p>回火 23 步：T ×1.59 ⇒ 影响半径 ×1.26；按原文式 (16)（斥力 ∝ (αT)²）⇒ 斥力约 <b>×2.53</b> —— 这就是它能把机器人从 C 形里“顶”出去的原因。<br>
+      （复现代码把斥力式标定成 (1/ρ − 1/φ)/ρ²，T 只通过 φ 进去，同样 23 步只放大 ~2%；对比见右图 ④。）</p>
+    </div>
+  </div>
+
+  <div class="foot">地图与轨迹：原文 Fig 8(b)（环境一，月牙形障碍；S=(50,50)、T=(450,450)）数字化后按 2 dm 重采样，共 502 步、1001 dm。<br>
+  温度日程：退火 T ← αT（α=0.98）；第 199–221 步机器人在 C 形里被顶住时按原文算法 D 回火 T ← T/α；参数取自 core.default_params；影响半径取 ρ₀√T（本复现代码的数值化处理）。原文未给 Fig 8(b) 的温度记录，此日程为按算法重建的示意。</div>
+</div>
+
+<script>
+const D = {"P":[[50.0,50.0],[53.8,52.7],[54.7,54.4],[56.5,55.3],[58.3,56.2],[59.3,57.9],[59.3,59.3],[61.0,60.2],[62.8,61.2],[64.5,62.2],[65.6,63.9],[66.7,65.5],[67.9,67.1],[69.7,67.4],[70.7,68.0],[71.7,69.7],[72.9,71.3],[74.1,72.9],[75.8,74.0],[76.8,73.4],[77.3,73.3],[78.1,75.2],[78.8,77.0],[79.6,78.8],[81.1,80.0],[82.9,80.9],[84.4,82.2],[85.9,83.6],[87.3,85.0],[88.9,86.2],[90.6,87.3],[92.3,88.3],[94.0,89.3],[95.8,90.3],[95.9,92.0],[95.8,93.7],[97.3,95.1],[98.7,96.5],[100.2,97.9],[101.5,99.3],[102.2,101.2],[103.4,102.8],[104.6,104.3],[105.9,105.9],[107.1,107.5],[108.9,106.9],[110.3,108.1],[111.9,109.4],[113.5,110.6],[115.1,111.7],[116.3,113.2],[116.9,114.9],[118.2,116.4],[119.5,118.0],[120.7,119.5],[121.9,121.1],[122.6,122.6],[124.5,122.1],[126.0,123.4],[127.2,125.0],[128.4,126.6],[129.8,128.0],[130.6,129.8],[132.3,130.8],[134.0,131.8],[135.8,132.7],[137.1,134.1],[137.0,136.1],[138.0,137.8],[139.1,139.5],[140.2,141.2],[141.5,142.7],[143.4,142.5],[145.1,142.8],[146.0,144.5],[147.7,145.5],[149.5,146.4],[151.1,147.5],[151.3,149.5],[152.1,151.2],[153.5,152.6],[155.0,154.0],[156.4,155.4],[157.6,157.0],[158.8,158.6],[160.1,160.1],[161.4,161.6],[162.7,163.1],[164.4,163.8],[166.1,164.6],[166.2,166.6],[167.6,167.9],[169.3,169.0],[170.9,170.2],[172.5,171.4],[173.9,172.8],[175.3,174.2],[176.7,175.6],[178.1,177.1],[179.7,178.2],[179.4,179.7],[181.0,180.8],[182.6,182.0],[184.3,183.1],[185.9,184.3],[187.1,185.7],[187.8,187.4],[189.5,188.4],[191.2,189.4],[193.0,190.4],[194.0,191.8],[193.5,193.7],[194.5,195.4],[195.7,196.9],[197.0,198.5],[198.4,199.8],[200.3,199.1],[202.1,198.4],[202.1,200.2],[202.7,202.0],[204.3,203.3],[205.8,204.5],[207.4,205.8],[208.8,207.2],[210.1,208.7],[211.5,210.1],[212.8,211.6],[214.1,213.2],[215.1,214.6],[216.8,215.6],[218.0,217.2],[219.3,218.8],[220.5,220.3],[221.9,221.8],[223.4,223.1],[224.9,224.4],[226.4,225.7],[227.9,227.0],[228.7,228.8],[229.6,230.5],[231.0,231.9],[232.5,233.2],[234.0,234.5],[235.2,236.1],[236.0,237.9],[237.3,239.4],[238.6,240.9],[240.0,242.4],[241.6,243.5],[243.4,244.2],[244.5,245.8],[245.7,247.4],[246.9,249.1],[248.5,250.0],[249.9,250.6],[249.3,252.5],[249.5,254.2],[250.8,255.7],[252.1,257.2],[253.4,258.7],[255.1,259.2],[256.6,257.9],[258.1,256.6],[259.6,255.2],[261.2,254.1],[263.1,253.3],[264.7,252.2],[266.2,250.8],[267.3,249.2],[268.4,247.5],[269.3,245.7],[270.0,243.9],[270.5,241.9],[271.2,240.1],[271.9,238.2],[272.7,236.3],[273.6,234.6],[275.1,233.4],[277.1,233.2],[279.1,233.3],[281.0,233.8],[282.8,234.7],[284.7,235.2],[286.7,235.7],[288.6,236.1],[290.5,236.8],[292.3,237.5],[294.1,238.4],[295.9,239.3],[297.7,240.1],[299.6,240.8],[301.5,241.6],[303.2,242.6],[304.9,243.7],[306.5,244.8],[307.8,246.3],[309.0,247.9],[310.4,249.4],[312.0,250.5],[312.9,252.3],[313.6,254.2],[314.5,256.0],[315.0,257.8],[315.1,259.8],[315.1,261.8],[315.1,263.8],[314.9,265.8],[314.3,267.7],[313.4,269.5],[312.6,271.3],[311.4,272.8],[309.5,272.6],[309.0,274.5],[307.8,276.0],[306.1,277.1],[304.4,278.2],[302.6,279.0],[300.8,279.8],[298.8,280.0],[296.8,280.1],[294.8,280.4],[292.9,279.8],[291.0,279.9],[289.0,279.8],[287.0,279.5],[285.0,279.1],[283.1,278.7],[281.5,279.6],[280.6,277.8],[278.7,277.6],[276.9,276.6],[275.5,275.2],[274.2,273.7],[272.3,273.6],[271.1,272.0],[269.6,270.7],[267.8,270.0],[266.3,268.7],[264.8,267.3],[263.3,266.0],[262.1,264.4],[262.8,262.7],[261.2,262.5],[259.2,262.7],[257.2,262.9],[255.2,263.2],[253.2,263.4],[251.2,263.7],[249.7,264.8],[248.3,266.3],[247.0,267.8],[245.8,269.4],[244.5,271.0],[243.0,272.1],[241.2,272.7],[241.0,274.7],[239.5,275.8],[238.3,277.1],[238.0,279.1],[237.0,280.8],[236.1,282.6],[235.0,284.3],[234.0,286.0],[233.1,287.8],[232.4,289.6],[231.9,291.6],[231.3,293.5],[230.5,295.3],[229.5,297.0],[228.9,298.9],[228.4,300.8],[227.6,302.7],[226.8,304.5],[226.1,306.4],[226.1,308.4],[225.8,310.3],[226.4,312.2],[226.3,314.0],[224.5,314.6],[224.2,313.5],[223.7,315.5],[223.2,317.4],[222.8,319.4],[221.7,320.9],[219.9,321.6],[219.1,323.3],[219.3,325.3],[219.4,327.3],[219.0,329.2],[217.2,329.9],[217.1,331.9],[217.1,333.9],[217.1,335.9],[215.8,337.0],[214.1,337.9],[213.6,339.8],[213.2,341.8],[212.8,343.7],[212.2,345.6],[210.8,346.7],[211.2,348.7],[211.8,350.6],[212.4,352.5],[211.2,354.0],[209.6,354.6],[209.3,356.6],[209.1,358.6],[208.8,360.6],[209.1,362.4],[210.1,363.2],[208.2,363.7],[207.9,365.6],[208.1,367.6],[208.3,369.6],[209.1,371.3],[209.4,371.9],[207.8,373.1],[207.5,374.9],[207.8,376.9],[208.1,378.9],[208.0,380.8],[207.4,382.7],[207.5,384.7],[207.7,386.7],[208.1,388.6],[208.0,390.6],[208.5,392.6],[209.0,394.5],[209.4,396.4],[209.4,398.4],[209.2,400.4],[209.0,402.4],[209.6,404.2],[210.8,405.7],[211.4,405.8],[212.5,404.2],[212.7,406.1],[212.7,408.1],[212.8,410.1],[212.8,412.1],[211.9,413.7],[212.7,415.6],[213.5,417.4],[214.3,419.2],[215.9,420.0],[216.7,421.8],[217.0,423.8],[217.4,425.7],[218.4,427.5],[219.5,429.1],[220.8,430.7],[222.3,431.4],[222.7,433.3],[224.2,434.5],[226.1,434.8],[228.0,435.1],[229.0,436.4],[227.5,437.7],[227.9,438.2],[229.7,439.1],[231.5,440.0],[233.3,440.7],[234.5,442.3],[232.9,443.2],[233.5,442.9],[235.5,443.0],[237.5,443.0],[239.5,443.3],[241.4,443.7],[243.4,443.8],[244.9,445.1],[246.7,444.7],[248.6,443.8],[250.4,443.1],[252.4,442.9],[254.4,442.7],[256.4,442.6],[258.4,442.5],[260.2,441.7],[262.0,440.9],[263.9,440.1],[265.6,439.2],[267.4,438.2],[269.1,437.2],[270.9,436.3],[272.9,436.3],[274.2,435.0],[275.4,433.3],[276.5,431.7],[277.4,430.9],[279.1,431.8],[280.4,431.7],[281.1,429.9],[282.8,428.8],[283.5,427.3],[285.3,427.9],[287.1,427.2],[288.8,426.1],[290.5,425.0],[292.3,424.4],[294.2,424.3],[296.0,423.3],[297.5,422.0],[298.8,420.6],[298.3,418.6],[300.0,417.7],[301.9,417.1],[303.9,416.6],[305.7,416.9],[307.3,417.2],[309.1,416.4],[311.0,415.6],[312.8,414.8],[313.8,414.2],[315.6,414.8],[317.6,414.2],[319.5,413.7],[321.4,413.2],[323.4,412.9],[325.3,412.5],[327.3,412.0],[329.2,411.5],[330.6,412.3],[332.5,412.7],[334.5,412.4],[336.4,412.1],[338.3,411.5],[339.8,410.5],[341.8,410.9],[343.8,410.8],[345.7,410.6],[347.7,410.4],[349.6,410.7],[351.3,411.7],[353.2,411.4],[355.2,411.1],[357.2,410.7],[359.1,410.4],[361.1,410.5],[363.1,410.4],[365.1,410.4],[367.1,410.3],[369.1,410.2],[371.0,410.7],[373.0,410.6],[374.9,410.4],[376.9,410.3],[378.9,410.3],[380.9,410.7],[382.9,411.1],[384.8,411.4],[386.8,411.7],[388.5,410.9],[390.2,410.1],[392.2,410.4],[394.1,410.8],[396.1,411.1],[398.0,410.7],[399.8,410.7],[401.7,411.2],[403.7,411.1],[405.7,410.9],[407.7,410.7],[409.6,410.5],[411.6,410.6],[413.6,410.7],[415.6,410.8],[417.6,411.0],[419.1,412.0],[420.4,413.4],[422.4,413.4],[424.4,413.4],[426.4,413.4],[428.4,413.4],[430.3,413.7],[432.2,414.4],[434.1,415.2],[435.9,416.0],[437.8,416.3],[438.4,417.1],[439.5,418.3],[441.2,419.2],[443.0,420.2],[444.7,421.3],[446.5,421.9],[447.1,422.6],[446.8,424.6],[448.0,426.1],[449.7,427.2],[451.3,428.4],[452.9,429.5],[454.4,430.9],[454.8,432.7],[454.3,434.6],[453.8,436.5],[453.2,438.4],[452.7,440.4],[452.1,442.3],[451.6,444.2],[451.1,446.1],[450.5,448.1],[450.0,450.0]],"N":502,"S":[50,50],"G":[450,450],"T0":10000,"ALPHA":0.98,"RHO0":50,"LOOP":[157,247],"RB":[199,221]};
+const P = D.P, N = D.N, S = D.S, G = D.G, T0 = D.T0, ALPHA = D.ALPHA, RHO0 = D.RHO0, LOOP = D.LOOP;
+const RB = D.RB, inRe = k => k >= RB[0] && k <= RB[1];
+const T = new Array(N), PHI = new Array(N);
+T[0] = T0;
+for (let k = 1; k < N; k++) T[k] = inRe(k) ? Math.min(T[k - 1] / ALPHA, T0) : Math.max(T[k - 1] * ALPHA, 1);
+for (let k = 0; k < N; k++) PHI[k] = RHO0 * Math.sqrt(T[k]);
+const lgT = t => Math.log10(Math.max(t, 1));
+
+const mapImg = new Image();
+mapImg.onload = () => { mapLayer = null; if (mctx) drawAll(); };
+mapImg.src = 'data:image/png;base64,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';
+
+function setup(cv, w, h) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return c;
+}
+const mapCv = document.getElementById('map');
+const tempCv = document.getElementById('temp');
+const alphaCv = document.getElementById('alphaCv');
+const rebCv = document.getElementById('rebCv');
+let MW = 520, MH = 520, TW = 520, TH = 250, AW = 520, AH = 150, RW = 520, RH = 180;
+let mctx, tctx, actx, rctx, mapLayer = null;
+const MPL = 30, MPB = 22, MPT = 8;
+function mx(v) { return MPL + v / 500 * (MW - MPL - 12); }
+function my(v) { return MH - MPB - v / 500 * (MH - MPB - MPT); }
+
+function buildMapLayer() {
+  const cv = document.createElement('canvas');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(MW * dpr); cv.height = Math.round(MH * dpr);
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = '#FBFCFE'; c.fillRect(0, 0, MW, MH);
+  c.strokeStyle = '#EEF1F5'; c.lineWidth = 1;
+  for (let v = 0; v <= 500; v += 100) {
+    c.beginPath(); c.moveTo(mx(v), my(0)); c.lineTo(mx(v), my(500)); c.stroke();
+    c.beginPath(); c.moveTo(mx(0), my(v)); c.lineTo(mx(500), my(v)); c.stroke();
+  }
+  if (mapImg.complete && mapImg.naturalWidth) {
+    c.drawImage(mapImg, mx(0), my(500), (MW - MPL - 12), (MH - MPB - MPT));
+  }
+  c.fillStyle = '#8A96A3'; c.font = '11px "Noto Sans SC",sans-serif'; c.textAlign = 'center';
+  for (let v = 0; v <= 500; v += 100) {
+    c.fillText(String(v), mx(v), MH - 6);
+    c.textAlign = 'right'; c.fillText(String(v), mx(0) - 5, my(v) + 4); c.textAlign = 'center';
+  }
+  c.fillStyle = '#C0392B'; c.beginPath(); c.arc(mx(S[0]), my(S[1]), 6.2, 0, 7); c.fill();
+  c.fillStyle = '#2E8B57'; c.beginPath(); c.arc(mx(G[0]), my(G[1]), 6.2, 0, 7); c.fill();
+  c.fillStyle = '#8A96A3'; c.font = '11px "Noto Sans SC",sans-serif';
+  c.textAlign = 'left'; c.fillText('起点', mx(S[0]) + 10, my(S[1]) - 8);
+  c.textAlign = 'right'; c.fillText('目标', mx(G[0]) - 10, my(G[1]) - 8);
+  return cv;
+}
+
+function drawMap(i) {
+  const c = mctx;
+  c.clearRect(0, 0, MW, MH);
+  c.drawImage(mapLayer, 0, 0, MW, MH);
+  const clip = {x: MPL, y: MPT, w: MW - MPL - 12, h: MH - MPB - MPT};
+  const px = mx(P[i][0]), py = my(P[i][1]);
+  const phi = PHI[i], rpx = phi / 500 * clip.w, ir = inRe(i);
+
+  c.save();
+  c.beginPath(); c.rect(clip.x, clip.y, clip.w, clip.h); c.clip();
+  c.beginPath(); c.arc(px, py, Math.max(rpx, 1), 0, Math.PI * 2);
+  c.fillStyle = ir ? 'rgba(230,126,34,0.15)' : 'rgba(46,117,182,0.09)'; c.fill();
+  c.lineWidth = 1.3; c.setLineDash([5, 4]); c.strokeStyle = ir ? 'rgba(230,126,34,0.95)' : 'rgba(46,117,182,0.55)';
+  c.stroke(); c.setLineDash([]);
+  c.restore();
+
+  c.strokeStyle = '#1F4E79'; c.lineWidth = 2; c.lineJoin = 'round';
+  c.beginPath();
+  for (let k = 0; k <= i; k++) { const X = mx(P[k][0]), Y = my(P[k][1]); k ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+  c.stroke();
+
+  if (i >= RB[0]) {
+    const b = Math.min(i, RB[1]);
+    c.strokeStyle = '#E67E22'; c.lineWidth = 3.4; c.lineCap = 'round';
+    c.beginPath();
+    for (let k = RB[0]; k <= b; k++) { const X = mx(P[k][0]), Y = my(P[k][1]); k === RB[0] ? c.moveTo(X, Y) : c.lineTo(X, Y); }
+    c.stroke();
+  }
+
+  c.beginPath(); c.arc(px, py, 9.5, 0, 7); c.fillStyle = ir ? 'rgba(230,126,34,0.22)' : 'rgba(46,117,182,0.16)'; c.fill();
+  c.beginPath(); c.arc(px, py, 4.8, 0, 7); c.fillStyle = ir ? '#E67E22' : '#2E75B6'; c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = 1.2; c.stroke();
+
+  const mult = phi / 500;
+  c.font = '11.5px "Noto Sans SC",sans-serif'; c.textAlign = 'left'; c.fillStyle = ir ? '#B4610F' : '#2E75B6';
+  const s = mult >= 1
+    ? '影响半径 φ = ' + Math.round(phi) + ' dm ＝ 场地的 ' + (mult >= 10 ? mult.toFixed(0) : mult.toFixed(1)) + ' 倍 → 全图都在圈内'
+    : '影响半径 φ = ' + Math.round(phi) + ' dm ＝ 场地的 ' + mult.toFixed(2) + ' 倍';
+  c.fillText(s, clip.x + 4, clip.y + 13);
+  if (ir) c.fillText('回火 ' + (RB[1] - RB[0] + 1) + ' 步合计：T ×' + (T[RB[1]] / T[RB[0] - 1]).toFixed(2) + '，φ ' + Math.round(PHI[RB[0] - 1]) + ' → ' + Math.round(PHI[RB[1]]) + ' dm（×' + (PHI[RB[1]] / PHI[RB[0] - 1]).toFixed(2) + '）', clip.x + 4, clip.y + 28);
+}
+
+function drawTemp(i) {
+  const c = tctx, pl = 46, pr = 14, pt = 24, pb = 24;
+  const W = TW - pl - pr, H = TH - pt - pb;
+  c.clearRect(0, 0, TW, TH);
+  const X = k => pl + k / (N - 1) * W;
+  const Y = t => pt + H - (lgT(t) / 4.35) * H;
+
+  // 绕圈区（绿） + 回火带（橙，在 C 形里那 23 步）
+  c.fillStyle = 'rgba(46,139,87,0.10)';
+  c.fillRect(X(LOOP[0]), pt, X(LOOP[1]) - X(LOOP[0]), H);
+  c.fillStyle = 'rgba(230,126,34,0.22)';
+  c.fillRect(X(RB[0]), pt, X(RB[1]) - X(RB[0]), H);
+  c.fillStyle = '#2E8B57'; c.font = '10px "Noto Sans SC",sans-serif'; c.textAlign = 'left';
+  c.fillText('绕圈', X(LOOP[0]) + 2, pt + H - 6);
+  c.fillStyle = '#B4610F'; c.textAlign = 'center';
+  c.fillText('回火', (X(RB[0]) + X(RB[1])) / 2, pt + H - 6);
+
+  c.font = '10.5px "Noto Sans SC",sans-serif';
+  [[1, '1'], [10, '10'], [100, '100'], [1000, '1000'], [10000, '1\u4e07']].forEach(([v, s]) => {
+    const y = Y(v);
+    c.strokeStyle = '#EDF0F4'; c.beginPath(); c.moveTo(pl, y); c.lineTo(pl + W, y); c.stroke();
+    c.fillStyle = '#9AA5B3'; c.textAlign = 'right'; c.fillText(s, pl - 6, y + 3.5);
+  });
+
+  c.strokeStyle = '#D8DEE7'; c.lineWidth = 1.1; c.beginPath();
+  for (let k = 0; k < N; k++) { const x = X(k), y = Y(T[k]); k ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.stroke();
+  c.strokeStyle = '#1F4E79'; c.lineWidth = 1.9; c.beginPath();
+  for (let k = 0; k <= i; k++) { const x = X(k), y = Y(T[k]); k ? c.lineTo(x, y) : c.moveTo(x, y); }
+  c.stroke();
+
+  if (i >= RB[0]) {
+    c.fillStyle = '#E67E22'; c.beginPath(); c.arc(X(RB[1]), Y(T[RB[1]]), 2.8, 0, 7); c.fill();
+    c.fillStyle = '#B4610F'; c.font = '9.5px "Noto Sans SC",sans-serif'; c.textAlign = 'center';
+    c.fillText(String(Math.round(T[RB[1]])), X(RB[1]), Y(T[RB[1]]) - 6);
+  }
+
+  // 半衰期
+  const xh = X(34.3), yh = Y(5000);
+  c.strokeStyle = '#9AA5B3'; c.lineWidth = 1; c.setLineDash([3, 3]);
+  c.beginPath(); c.moveTo(X(0), yh); c.lineTo(xh, yh); c.lineTo(xh, pt + H); c.stroke();
+  c.setLineDash([]);
+  c.fillStyle = '#5A6673'; c.font = '10.5px "Noto Sans SC",sans-serif'; c.textAlign = 'left';
+  c.fillText('虚线：34 步 → T 减半（α³⁴ ≈ 0.5）', pl + 8, pt + 11);
+
+  // T=1
+  c.strokeStyle = '#C9D0D8'; c.setLineDash([2, 3]);
+  c.beginPath(); c.moveTo(pl, Y(1)); c.lineTo(pl + W, Y(1)); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#9AA5B3'; c.textAlign = 'left';
+  c.fillText('T=1 → 影响半径 50 dm（= 标准 APF）', pl + 2, Y(1) - 4);
+
+  // 回火标注
+  const xo = X(RB[0]);
+  c.strokeStyle = 'rgba(230,126,34,.85)'; c.lineWidth = 1; c.setLineDash([4, 3]);
+  c.beginPath(); c.moveTo(xo, pt); c.lineTo(xo, pt + H); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#B4610F'; c.textAlign = 'right';
+  c.fillText('步 ' + RB[0] + '：进 C 形 → 回火', xo - 4, Y(30));
+
+  // 最高点
+  c.fillStyle = '#1F4E79'; c.beginPath(); c.arc(X(0), Y(10000), 5, 0, 7); c.fill();
+  c.fillStyle = '#1F4E79'; c.font = '11.5px "Noto Sans SC",sans-serif'; c.textAlign = 'left';
+  c.fillText('● 最高点 T₀ = 10 000（第 0 步，最左端顶点）', pl, pt - 10);
+
+  // cursor
+  const xi = X(i);
+  c.strokeStyle = 'rgba(31,78,121,.45)'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(xi, pt); c.lineTo(xi, pt + H); c.stroke();
+  c.fillStyle = '#1F4E79'; c.beginPath(); c.arc(xi, Y(T[i]), 3.8, 0, 7); c.fill();
+
+  c.fillStyle = '#9AA5B3'; c.font = '10.5px "Noto Sans SC",sans-serif'; c.textAlign = 'center';
+  [0, 100, 200, 300, 400].forEach(v => c.fillText(String(v), X(v), pt + H + 15));
+  c.textAlign = 'right'; c.fillText('500 步', X(N - 1), pt + H + 15);
+}
+
+let alAlpha = 0.98, alT0 = 10000;
+const TAB2 = {
+  10000: [[0.98, 100], [0.97, 100], [0.96, 100], [0.95, 80], [0.94, 0]],
+  5000: [[0.98, 90], [0.97, 100], [0.96, 20], [0.95, 0], [0.94, 0]]
+};
+
+function drawAlphaLab() {
+  const c = actx, pl = 42, pr = 12, pt = 14, pb = 20;
+  const W = AW - pl - pr, H = AH - pt - pb;
+  c.clearRect(0, 0, AW, AH);
+  const XMAX = 500;
+  const X = k => pl + Math.min(k, XMAX) / XMAX * W;
+  const lmax = lgT(alT0);
+  const Y = t => pt + H - (lgT(t) / lmax) * H;
+
+  c.font = '10.5px "Noto Sans SC",sans-serif';
+  [1, 10, 100, 1000, 10000].forEach(v => {
+    if (v > alT0) return;
+    const y = Y(v);
+    c.strokeStyle = '#EDF0F4'; c.beginPath(); c.moveTo(pl, y); c.lineTo(pl + W, y); c.stroke();
+    c.fillStyle = '#9AA5B3'; c.textAlign = 'right'; c.fillText(v === 10000 ? '1\u4e07' : String(v), pl - 6, y + 3.5);
+  });
+
+  c.strokeStyle = '#1F4E79'; c.lineWidth = 2.2; c.beginPath();
+  let k = 0, t = alT0, first = true;
+  while (t > 1 && k <= XMAX) {
+    const x = X(k), y = Y(t); first ? c.moveTo(x, y) : c.lineTo(x, y); first = false;
+    t *= alAlpha; k++;
+  }
+  c.lineTo(X(k), Y(1)); c.stroke();
+
+  const nh = Math.log(0.5) / Math.log(alAlpha);
+  const no = Math.log(1 / alT0) / Math.log(alAlpha);
+  c.setLineDash([3, 3]); c.strokeStyle = '#9AA5B3'; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(X(0), Y(alT0 / 2)); c.lineTo(X(nh), Y(alT0 / 2)); c.lineTo(X(nh), pt + H); c.stroke();
+  c.beginPath(); c.moveTo(X(0), Y(1)); c.lineTo(X(no), Y(1)); c.lineTo(X(no), pt + H); c.stroke();
+  c.setLineDash([]);
+
+  c.fillStyle = '#5A6673'; c.textAlign = 'left';
+  c.fillText('半衰期 ' + nh.toFixed(1) + ' 步', X(nh) + 5, Y(alT0 / 2) - 5);
+
+  c.fillStyle = '#9AA5B3'; c.textAlign = 'center';
+  [0, 100, 200, 300, 400].forEach(v => c.fillText(String(v), X(v), pt + H + 14));
+  c.textAlign = 'right'; c.fillText('500 步', X(500), pt + H + 14);
+
+  const box = document.getElementById('tab2');
+  const rows = TAB2[alT0];
+  box.innerHTML = '<span class="chip" style="border-color:#fff;color:#8A96A3">原文表 2（' + (alT0 === 10000 ? 'T₀=10000' : 'T₀=5000') + '）成功率：</span>' +
+    rows.map(([a, p]) => `<span class="chip ${Math.abs(a - alAlpha) < 0.006 ? 'on' : ''} ${p < 50 ? 'bad' : ''}">α=${a.toFixed(2)} → ${p}%</span>`).join('');
+}
+
+function updateAlphaFacts() {
+  const half = Math.log(0.5) / Math.log(alAlpha);
+  const one = Math.log(1 / alT0) / Math.log(alAlpha);
+  document.getElementById('alVal').textContent = alAlpha.toFixed(3).replace(/0$/, '');
+  document.getElementById('alStep').textContent = '×' + alAlpha.toFixed(3) + '（' + ((alAlpha - 1) * 100).toFixed(1) + '%）';
+  document.getElementById('alHalf').textContent = half.toFixed(1) + ' 步';
+  document.getElementById('alOne').textContent = Math.ceil(one) + ' 步';
+  document.getElementById('alRad').textContent = (2 * half).toFixed(1) + ' 步';
+  drawAlphaLab();
+}
+
+function drawRebChart() {
+  const c = rctx, pl = 104, pr = 92, pt = 32, pb = 10;
+  const W = RW - pl - pr, H = RH - pt - pb;
+  c.clearRect(0, 0, RW, RH);
+  const t0 = T[RB[0] - 1], t1 = T[RB[1]];
+  const rT = t1 / t0, rP = Math.sqrt(rT);
+  const u = 0.080, rCal = (1 - u / rP) / (1 - u);
+  const fn = v => (v >= 10 ? Math.round(v).toString() : v.toFixed(2));
+  const rows = [
+    ['温度 T', t0, t1, '×' + rT.toFixed(2)],
+    ['影响半径 φ', RHO0 * Math.sqrt(t0), RHO0 * Math.sqrt(t1), '×' + rP.toFixed(2)],
+    ['斥力·原文式16', 1, rT * rT, '×' + (rT * rT).toFixed(2)],
+    ['斥力·复现标定式', 1, rCal, '×' + rCal.toFixed(2)]
+  ];
+  c.font = '11px "Noto Sans SC",sans-serif'; c.textAlign = 'left'; c.fillStyle = '#B4610F';
+  c.fillText('第 ' + RB[0] + '–' + RB[1] + ' 步在 C 形里回火（T ← T/α，共 ' + (RB[1] - RB[0] + 1) + ' 步）：', 4, 16);
+  c.textAlign = 'right'; c.fillStyle = '#8A96A3'; c.font = '10.5px "Noto Sans SC",sans-serif';
+  c.fillText('灰 = 回火前   橙 = 回火后', RW - 4, 16);
+
+  const rh = H / rows.length;
+  rows.forEach((r, k) => {
+    const y0 = pt + k * rh, bh = 9;
+    const mxv = r[2] * 1.02;
+    c.fillStyle = '#44505C'; c.textAlign = 'right'; c.font = '11px "Noto Sans SC",sans-serif';
+    c.fillText(r[0], pl - 8, y0 + rh / 2 + 3);
+    const w0 = Math.max(2, r[1] / mxv * W), w1 = Math.max(2, r[2] / mxv * W);
+    c.fillStyle = '#B9C4D0'; c.fillRect(pl, y0 + rh / 2 - bh - 1, w0, bh);
+    c.fillStyle = '#E67E22'; c.fillRect(pl, y0 + rh / 2 + 2, w1, bh);
+    c.font = '9.5px "Noto Sans SC",sans-serif';
+    c.fillStyle = '#6B7684'; c.textAlign = 'left';
+    c.fillText(fn(r[1]), pl + w0 + 4, y0 + rh / 2 - 1);
+    c.fillStyle = '#fff'; c.textAlign = 'right';
+    c.fillText(fn(r[2]), pl + w1 - 4, y0 + rh / 2 + 10);
+    c.font = '14px "Noto Sans SC",sans-serif'; c.fillStyle = '#B4610F'; c.textAlign = 'left';
+    c.fillText(r[3], pl + W + 10, y0 + rh / 2 + 5);
+  });
+}
+
+let frame = 0, playing = false, speed = 1, lastT = 0;
+function fmt(n) { return Math.round(n).toLocaleString('en-US').replace(',', ' '); }
+
+function drawReadout(i) {
+  document.getElementById('vStep').textContent = i;
+  document.getElementById('vT').textContent = fmt(T[i]);
+  document.getElementById('vR').textContent = Math.round(PHI[i]) + ' dm';
+  document.getElementById('vD').textContent = Math.round(Math.hypot(P[i][0] - G[0], P[i][1] - G[1])) + ' dm';
+  const st = document.getElementById('stage');
+  if (i >= N - 2) st.innerHTML = '已到达目标（450,450）';
+  else if (inRe(i)) st.innerHTML = '<b>回火 ' + (i - RB[0] + 1) + '/' + (RB[1] - RB[0] + 1) + '</b>：在 C 形里被顶住 → T 每步 ÷0.98（+2%），影响半径变大';
+  else if (i >= LOOP[0] && i <= LOOP[1]) st.innerHTML = '<b>绕圈</b>：进入 C 形凹口（步 ' + LOOP[0] + '–' + LOOP[1] + '）';
+  else if (T[i] > 1.01) st.innerHTML = '<b>退火</b>：α = 0.98，每步 ×0.98（−2%）';
+  else st.innerHTML = 'T 已降到 1：影响半径 50 dm（= 标准 APF），直奔目标';
+}
+
+function drawAll() {
+  const i = Math.min(frame, N - 1);
+  if (!mapLayer || mapLayer.width !== Math.round(MW * Math.min(window.devicePixelRatio || 1, 2))) mapLayer = buildMapLayer();
+  drawMap(i); drawTemp(i); drawReadout(i);
+  document.getElementById('slider').value = Math.round(i / (N - 1) * 100);
+}
+
+function layout() {
+  const cw = document.querySelector('.mapwrap').clientWidth - 32;
+  MW = Math.max(320, Math.min(560, cw)); MH = MW;
+  const rw = document.querySelector('.rightcol').clientWidth - 32;
+  TW = Math.max(320, Math.min(620, rw)); TH = Math.round(Math.max(190, Math.min(250, TW * 0.42)));
+  AW = TW; AH = 150; RW = TW; RH = 185;
+  mctx = setup(mapCv, MW, MH); tctx = setup(tempCv, TW, TH);
+  actx = setup(alphaCv, AW, AH); rctx = setup(rebCv, RW, RH);
+  drawAlphaLab(); drawRebChart(); drawAll();
+}
+
+function tick(ts) {
+  if (!playing) return;
+  if (!lastT) lastT = ts;
+  const dt = ts - lastT, stepMs = 110 / speed;
+  if (dt >= stepMs) {
+    lastT = ts; frame++;
+    if (frame >= N - 1) { frame = N - 1; playing = false; document.getElementById('play').textContent = '播放'; }
+    drawAll();
+  }
+  if (playing) requestAnimationFrame(tick);
+}
+document.getElementById('play').addEventListener('click', function () {
+  if (playing) { playing = false; this.textContent = '播放'; return; }
+  if (frame >= N - 1) frame = 0;
+  playing = true; lastT = 0; this.textContent = '暂停';
+  requestAnimationFrame(tick);
+});
+document.getElementById('reset').addEventListener('click', () => {
+  frame = 0; playing = false; lastT = 0; document.getElementById('play').textContent = '播放'; drawAll();
+});
+document.getElementById('slider').addEventListener('input', function () {
+  playing = false; document.getElementById('play').textContent = '播放';
+  frame = Math.round(this.value / 100 * (N - 1)); drawAll();
+});
+document.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', function () { speed = parseFloat(this.dataset.sp); }));
+document.getElementById('alAlpha').addEventListener('input', function () { alAlpha = parseFloat(this.value); updateAlphaFacts(); });
+document.querySelectorAll('[data-t0]').forEach(b => b.addEventListener('click', function () {
+  document.querySelectorAll('[data-t0]').forEach(x => x.classList.remove('on')); this.classList.add('on');
+  alT0 = parseFloat(this.dataset.t0); updateAlphaFacts();
+}));
+
+window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(layout, 160); });
+layout(); updateAlphaFacts();
+</script>
+</body>
+</html>
